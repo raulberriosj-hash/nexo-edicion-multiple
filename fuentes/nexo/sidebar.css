@@ -1,0 +1,222 @@
+/* Sidebar specific styles moved from sidebar.blade.php */
+
+/* CSS para corregir dropdown de roles */
+.sidebar .dropdown {
+    position: static !important;
+    z-index: 2200 !important;
+}
+
+.sidebar .sidebar-menu-group {
+    position: relative;
+}
+
+.sidebar .dropdown-menu {
+    position: fixed !important;
+    z-index: 2200 !important;
+    left: 160px !important;
+    transform: none !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4) !important;
+    border-radius: 8px !important;
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    min-width: 320px !important;
+    margin-top: -10px !important;
+}
+
+.sidebar .user-card {
+    position: relative;
+    z-index: 2210 !important;
+}
+
+/* Asegurar que el sidebar tenga prioridad sobre otros elementos */
+.sidebar {
+    z-index: 2000 !important;
+}
+
+/* Estilos mejorados para el dropdown */
+.sidebar .dropdown-menu.show {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.tooltip,
+.bs-tooltip-auto,
+.tooltip.show {
+    z-index: 99999 !important;
+}
+
+.tooltip-inner {
+    max-width: 260px;
+}
+
+.sidebar .sidebar-submenu {
+    margin-top: 0.25rem;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu {
+    display: none;
+    margin-top: 0.35rem;
+    padding: 0.25rem 0 0.35rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu.show {
+    display: block;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-pills {
+    margin-left: 0 !important;
+    padding-left: 0;
+    gap: 0.25rem;
+    width: 100%;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-item {
+    width: 100%;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.7rem 0.85rem 0.7rem 0.95rem !important;
+    border-radius: 12px;
+    color: #d8e3f2;
+    background: rgba(255, 255, 255, 0.04);
+    white-space: normal;
+    word-break: break-word;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-link span {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.15;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-link i {
+    width: 18px;
+    text-align: center;
+    margin: 0;
+    font-size: 0.95rem;
+    color: inherit;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-link span {
+    display: inline;
+    line-height: 1.15;
+}
+
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-link:hover,
+.sidebar:not(.collapsed) .sidebar-menu-group > .sidebar-submenu .nav-link.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.sidebar .sidebar-submenu .nav-link.active {
+    background-color: #061B37;
+    color: #ffffff;
+    border-left: 2px solid #061B37;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .nav-link {
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .nav-link span {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu {
+    display: none !important;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show {
+    display: block !important;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 46px;
+    width: 46px;
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: none;
+    z-index: 2305;
+    white-space: nowrap;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show .nav-pills {
+    margin-left: 0 !important;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show .nav-link {
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show .nav-item {
+    width: 100%;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show .nav-link span {
+    display: none !important;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show .nav-link i {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    font-size: 1.05rem;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show .nav-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .nav-link {
+    width: 46px;
+    height: 46px;
+    padding: 0 !important;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .nav-link i {
+    font-size: 1.05rem;
+}
+
+.sidebar.collapsed .sidebar-menu-group > .sidebar-submenu.show {
+    width: 72px;
+    min-width: 72px;
+}
+
+/* Responsive adjustments para el dropdown */
+@media (max-width: 768px) {
+    .sidebar .dropdown-menu {
+        left: 10px !important;
+        right: 10px !important;
+        min-width: auto !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+}

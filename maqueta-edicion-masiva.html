@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta: edición masiva de proyectos GIT</title>
+<style>
+:root{--navy:#061b37;--cyan:#00bcd4;--bg:#e8f2fa;--line:#e0e4ea;--ink:#111827;--mute:#5b6675;--soft:#f5f8fb;--sel:#e6f8fb;--warn:#8a5200;--warnbg:#fff5e0;--focus:#0b7285}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#212529;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.demo{background:var(--navy);color:#dbe6f3;padding:8px 24px;font-size:13px}
+.demo b{color:#fff}
+main{max-width:1440px;margin:0 auto;padding:20px 24px 120px}
+h1{font-size:17px;font-weight:800;color:var(--ink);margin:0 0 14px}
+.card{background:#fff;border:1px solid #d9e3ed;border-radius:16px;padding:20px}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+h2{font-size:17px;margin:0;color:var(--ink)}
+.head p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.tabs{display:flex;background:#eef3f8;border:1px solid #d9e3ed;border-radius:14px;padding:4px}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:10px;font-weight:600;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0002}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ctl{border:1px solid #cfd6de;border-radius:10px;background:#fff;padding:9px 12px;font-size:13.6px;min-width:0}
+.filters .ctl{width:190px}
+.btn{border:1px solid #cfd6de;background:#fff;border-radius:10px;padding:9px 16px;font-weight:600;font-size:13.6px;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.dark:hover{background:#12305a}
+.btn.send{background:var(--cyan);border-color:var(--cyan);color:#fff;margin-left:auto;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{border:0;background:none;padding:4px;color:#075f70;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.banner{background:var(--sel);border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:13.6px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1900px;font-size:13.6px}
+th{background:#fafafa;color:#6b7280;font-size:12px;font-weight:600;text-align:left;padding:11px 12px;white-space:nowrap}
+td{padding:11px 12px;border-top:1px solid #edf0f4;vertical-align:middle;background:#fff}
+td small{display:block;color:var(--mute);font-size:12px}
+.eye{position:sticky;left:0;z-index:2;width:28px;min-width:28px;padding:0;height:1px}
+.eye button{display:flex;align-items:center;justify-content:center;width:26px;height:100%;min-height:44px;border:1px solid #bfe8cb;border-left:0;border-radius:0 8px 8px 0;background:#e2f7e8;color:#17672f;padding:0}
+.eye button:hover{background:#c9efd4}
+.pick{position:sticky;left:28px;z-index:2;width:48px;padding:0;text-align:center}
+.pick label{display:flex;align-items:center;justify-content:center;width:48px;min-height:44px;cursor:pointer}
+.sol{position:sticky;left:76px;z-index:2;font-weight:700;white-space:nowrap}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy);margin:0;cursor:pointer}
+input[type=checkbox]:disabled{cursor:not-allowed}
+tr.on td{background:var(--sel)}
+tr.off td{color:var(--mute)}
+tr[data-r]:not(.off):not(.ed) td[data-c]{cursor:text}
+tr[data-r]:not(.off):not(.ed) td[data-c]:hover{box-shadow:inset 0 0 0 1px #8fb4c4}
+tr.ed td{vertical-align:top;background:#fffdf3;border-top:2px solid var(--navy);border-bottom:2px solid var(--navy)}
+tr.ed .ctl{width:100%;min-width:170px;padding:7px 9px;display:block}
+tr.ed .ctl:disabled{background:#f1f3f6;color:var(--mute)}
+tr.ed .ctl[aria-invalid]{border-color:#a11825}
+tr.ed [data-c=com] .ctl{min-width:230px}
+.ap{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);padding:5px 0 7px;white-space:nowrap;cursor:pointer}
+.ap input{width:15px;height:15px}
+.ap.mk{color:#075f70;font-weight:600}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:#eef1f5;color:#414b58}
+.tag.b{background:#dff6fa;color:#075f70}.tag.p{background:var(--warnbg);color:var(--warn)}.tag.c{background:#ebe9ff;color:#4032b0}.tag.e{background:#fde8ea;color:#a11825}.tag.x{background:#e2f7e8;color:#17672f}
+.empty{text-align:center;padding:36px;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--mute);font-size:13px;gap:12px}
+.foot div{display:flex;gap:8px}
+.bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px #061b3755;z-index:20;max-width:calc(100vw - 32px)}
+.bar{width:max-content}.bar b,.bar .link{white-space:nowrap}.bar .btn{color:var(--navy)}#barB{display:flex;gap:12px;align-items:center}
+.bar small{display:block;color:#b9c8da}
+.bar .btn{border-color:#fff}
+.bar .link{color:#dbe6f3}
+dialog{border:0;padding:0;color:inherit}
+dialog::backdrop{background:#0b172a80}
+#panel{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(820px,100vw);max-width:none}
+.wrap{height:100%;display:flex;flex-direction:column}
+.ph{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.ph h2:focus{outline:none}
+.ph p{margin:3px 0 0;color:var(--mute);font-size:13px}
+.pb{flex:1;overflow:auto;padding:8px 24px 24px}
+.pf{padding:14px 24px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.pf span{margin-right:auto;color:var(--mute);font-size:13px}
+.group{font-size:13px;font-weight:700;color:var(--ink);margin:20px 0 4px}
+.f{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #edf0f4;align-items:start}
+.f>label{display:flex;gap:10px;align-items:center;min-height:38px;font-weight:600;cursor:pointer}
+.f .ctl{width:100%}
+.keep{color:var(--mute);min-height:38px;display:flex;align-items:center;font-size:13px}
+.hint{font-size:12.5px;color:var(--mute);margin-top:5px}
+.hint.w{color:var(--warn)}
+.err{color:#a11825;font-size:12.5px;margin-top:5px}
+.note{background:var(--warnbg);color:#5f3a00;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:13.5px}
+.note.i{background:var(--soft);color:#37424f}
+.rev{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:190px 1fr auto;gap:14px;align-items:start}
+.rev b{display:block}
+.rev small{color:var(--mute)}
+.ch{margin:0 0 4px;overflow-wrap:anywhere}
+.ch i{font-style:normal;color:var(--mute)}
+.ch s{color:var(--mute)}
+.ch strong{color:#075f70}
+.toast{position:fixed;right:24px;top:24px;z-index:40;background:#fff;border:1px solid #cfd6de;border-radius:12px;box-shadow:0 10px 30px #0b172a33;padding:12px 16px;display:flex;gap:14px;align-items:center;max-width:min(440px,calc(100vw - 32px))}
+@media(max-width:640px){main{padding:16px 12px 130px}.filters .ctl{width:100%}.btn.send{margin-left:0}.f,.rev{grid-template-columns:1fr;gap:4px}.sol{position:static}.bar{width:calc(100vw - 24px);flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Maqueta.</b> Los proyectos son ficticios y nada se envía a GIT ni a Nexo. Al recargar vuelve al inicio.</div>
+<main>
+  <h1>Centro de edición de proyectos GIT</h1>
+  <section class="card">
+    <div class="head">
+      <div><h2 id="ttl">Proyectos activos</h2><p>Haz clic en una celda para editar, como siempre. Si marcas varias filas, lo que edites en una se aplica a todas.</p></div>
+      <div class="tabs"><button id="tA" aria-pressed="true">Activos</button><button id="tC" aria-pressed="false">Cerrados</button></div>
+    </div>
+    <div class="filters">
+      <input class="ctl" id="q" type="search" placeholder="N° Solución o cliente" aria-label="Buscar por N° Solución o cliente">
+      <select class="ctl" id="fE" aria-label="Filtrar por estado"></select>
+      <select class="ctl" id="fR" aria-label="Filtrar por responsabilidad"></select>
+      <button class="btn" id="clr">Limpiar filtros</button>
+      <button class="btn send" id="send">Enviar borradores a GIT</button>
+    </div>
+    <div class="banner" id="banner" hidden></div>
+    <div class="scroll"><table><thead><tr>
+      <th class="eye"></th><th class="pick"><label><input type="checkbox" id="all" aria-label="Seleccionar todos los de esta página"></label></th>
+      <th class="sol">N° Solución</th><th>Cliente</th><th>Estado GIT</th><th>% de avance</th><th>Responsabilidad</th><th>Tipo de causa</th><th>Comentario JP</th><th>Acción</th><th>Multa / valor</th><th>Últ. contacto</th><th>Teléfono</th><th>Contacto</th><th>Termómetro</th><th>Informa a cliente</th>
+    </tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="foot"><span id="info"></span><div><button class="btn" id="prev">Anterior</button><button class="btn" id="next">Siguiente</button></div></div>
+  </section>
+</main>
+<div class="bar" id="bar" hidden><div id="barT" aria-live="polite"></div><div id="barB"></div></div>
+<dialog id="panel" aria-labelledby="pt"><div class="wrap" id="pw"></div></dialog>
+<div id="live" role="status"></div>
+<script>
+const CAUSAS={
+"(Ninguno)":[],
+"Asistente":["Cancelado","Creación de Flujos @tiempo","Facturación Anticipada","Facturación OK","Facturación Parcial","Pendiente Provisión/Facturación","Provisionado","Regularización Rechazo Facturación"],
+"Cliente":["Cliente desiste proyecto (Cancelación)","Cliente detiene proyecto (Freezing)","Pendiente aprobación de Documentación por Cliente","Pendiente entrega contacto técnico cliente","Pendiente firma Acta de Cierre","Pendiente OC/HES por parte Cliente","Pendiente permisos de ingreso a sitio Cliente","Pendiente primer contacto con cliente","Pendiente respuesta cliente","Pendiente validación condiciones Clima/Energía/Rack en sitio Cliente","Pendiente validación servicios por parte cliente"],
+"Comercial":["Pendiente Activación Planes de Minutos","Pendiente Avance CC","Pendiente documentación Portabilidad","Pendiente Escalado AM/Jefatura","Pendiente firma de Contrato","Pendiente Modificación Concepto facturable","Pendiente reunion comercial - cliente"],
+"Compras":["Falta de Equipos","Llegada de Equipos","Pendiente Aprobación de Cesta","Pendiente Despacho Equipos","Pendiente Disponibilización Equipos","Pendiente OC"],
+"Gestión de Proyectos":["Aprobación de Sobrecostos","En proceso de Cierre de Proyecto","Envío a Monitoreo","Envío de Paso a Operaciones","Pendiente Coordinación Proveedor","Pendiente Coordinación Técnica Especialista","Pendiente Memoria Técnica","Proceso Inicio y Análisis de proyecto","Regularización Rechazo Monitoreo","Regularización Rechazo Provisión/Facturación","Terminado en Q e I+R"],
+"Jefe de Productos":["Contrato sin $","Contrato Vencido"],
+"Mesa Compras":["Pendiente Aprobación de Cesta","Regularización de montos OC"],
+"Preventa / Diseño":["Pendiente Aprobación Envío CC","Pendiente entrega Modelo de Servicios","Pendiente Kick Off Interno","Pendiente rediseño de solución"],
+"Proveedor":["En proceso Ejecución de Trabajos","Pendiente Asignación JP Proveedor","Pendiente entrega feedback servicios","Pendiente entrega servicios/equipos","Pendiente Envío Licencias","Pendiente OC a Mayorista","Pendiente PAP SOC/CLOUD"],
+"Red":["Agendado - En instalaciones","Envio Datos de Sobrecostos","Pendiente Acreditación","Pendiente Asignación IP","Pendiente Configuración FEN","Pendiente entrega de Recursos Tx","Pendiente envío evidencias de instalación","Pendiente envío nóminas","Pendiente evidencia Siptrunk tabla NUM","Pendiente Ingeniería de Detalles","Pendiente PEXT","Permisos MOP/Serviu/Municipales"],
+"Servicio":["Pendiente Asignación Especialista","Pendiente Carpeta de Arranque Acreditación","Pendiente Charlas de Inducción Acreditación","Pendiente configuración servicios","Pendiente confirmación ventana de habilitación","Pendiente de Cierre de Tareas (GIT)","Pendiente Entrega Informe de Pruebas","Pendiente Entrega PDT","Pendiente Validación Servicios"]};
+const CATS={
+"Administrativo":["Pendiente aprobación PO","Pendiente emisión OC","Pendiente HEM/HES"],
+"Cambios":["Cambio aprobado","Cliente solicita cambio de alcance"],
+"Cierre":["Acta enviada","Acta firmada","Facturación iniciada","Implementación finalizada","Proyecto cerrado"],
+"Cliente":["Cliente confirma fecha","Cliente solicita reprogramación","Se coordina instalación"],
+"Ingeniería":["Corrección de observaciones de ingeniería","IDD aprobada","Ingeniería en elaboración","Se coordina fecha Ingeniería","Se realiza Ingeniería","Se requieren definiciones técnicas"],
+"Inicio":["Pendientes antecedentes para iniciar","Proyecto iniciado según planificación","Se inicia proceso administrativo","Se presenta equipo de trabajo","Se realiza reunión de Kick Off","Se revisan hitos y cronograma","Se solicita información inicial al cliente","Se valida alcance del proyecto"],
+"Instalación":["Instalación en ejecución","Instalación finalizada"],
+"Logística":["Equipos despachados","Equipos en tránsito","Equipos recibidos en sitio","Material pendiente de compra","Se coordina despacho de equipos"],
+"Monitoreo":["Monitoreo aprobado","Monitoreo con observaciones","Monitoreo en ejecución"],
+"PEXT":["Documentación aprobada","Documentación en revisión","Documentación enviada","Permisos de ingreso en gestión","Personal acreditado","Personal pendiente de acreditación","PEXT terminada","Se coordina fecha PEXT","Se inicia proceso PEXT"],
+"Proveedor":["Contraparte proveedor asignado","Proveedor ejecuta trabajos","Proveedor en ejecucion de trabajos","Se coordina trabajos proveedor"],
+"Riesgos":["Cliente se niega a firma acta","No existe contrato firmado","Proyecto presenta desviación","Retraso por cliente","Retraso por materiales","Retraso por proveedor","Se realiza contención por atraso proyecto","Se reprograman actividades","Sin OC generada a proveedor","Sin OC/HES cliente"]};
+const AV=["10% - Activación","40% - Ejecución de trabajos","60% - Coordinación de servicios","90% - Servicios habilitados","100% - Cierre de proyecto"];
+const F=[
+{k:"resp",l:"Responsabilidad",g:"Quiebre",t:"sel",o:()=>Object.keys(CAUSAS)},
+{k:"causa",l:"Tipo de causa",g:"Quiebre",t:"sel",parent:"resp",map:CAUSAS},
+{k:"avance",l:"% de avance",g:"Gestión",t:"sel",o:()=>AV},
+{k:"com",l:"Comentario JP",g:"Gestión",t:"area",max:1000,txt:1},
+{k:"facc",l:"Fecha de acción",g:"Gestión",t:"date"},
+{k:"acc",l:"Acción",g:"Gestión",t:"text",max:255,txt:1},
+{k:"multa",l:"Multa",g:"Gestión",t:"sel",o:()=>["No","Sí"]},
+{k:"vmulta",l:"Valor multa",g:"Gestión",t:"number"},
+{k:"ult",l:"Últ. contacto cliente",g:"Cliente",t:"date"},
+{k:"tel",l:"Teléfono",g:"Cliente",t:"tel",max:30,txt:1},
+{k:"nom",l:"Nombre contacto",g:"Cliente",t:"text",max:255,txt:1},
+{k:"term",l:"Termómetro",g:"Cliente",t:"sel",o:()=>["Tranquilo","Molesto","Enojado"]},
+{k:"cat",l:"Categoría",g:"Informa a cliente",t:"sel",o:()=>Object.keys(CATS)},
+{k:"ecat",l:"Estado de categoría",g:"Informa a cliente",t:"sel",parent:"cat",map:CATS}];
+const FK=Object.fromEntries(F.map(f=>[f.k,f]));
+const TAG={"Borrador":"b","Pendiente GIT":"p","Cargado en GIT":"c","Error":"e","Cerrado":"x"};
+const EST=["Sin actualizar","Borrador","Pendiente GIT","Cargado en GIT","Error"];
+const A=["Comercial","Transportes","Clínica","Agrícola","Constructora","Colegio","Hotel","Minera"],B=["Ejemplo Norte","Los Aromos","Demo Sur","Tres Esteros","Punta Ficticia","Río Claro","Muestra Central"];
+const RS=Object.keys(CAUSAS).slice(1),CS=Object.keys(CATS);
+const P=[...Array(56)].map((_,i)=>{const closed=i>=50,r=i%3==0?"Proveedor":RS[i*7%RS.length],c=CS[i*5%CS.length],m=i%11==4;return{
+ id:i+1,sol:"DEMO-"+String(1001+i),cli:A[i%A.length]+" "+B[i*3%B.length],estado:closed?"Cerrado":["Sin actualizar","Sin actualizar","Cargado en GIT","Borrador","Sin actualizar","Pendiente GIT","Cargado en GIT","Error"][i%8],
+ avance:closed?AV[4]:AV[i%4],resp:r,causa:CAUSAS[r][i%CAUSAS[r].length],com:i%4==1?"":"Se coordina visita con el equipo técnico",facc:"2026-12-"+String(10+i%15),acc:i%5==2?"":"Confirmar fecha",multa:m?"Sí":"No",vmulta:m?"150000":"0",ult:"2026-12-"+String(1+i%18).padStart(2,"0"),tel:i%6==3?"":"90000"+String(1000+i),nom:"Contacto "+(i+1),term:["Tranquilo","Tranquilo","Molesto","Enojado"][i%4],cat:c,ecat:CATS[c][i%CATS[c].length]}});
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pl=(n,a,b)=>n+" "+(n==1?a:b);
+const show=(k,v)=>v===""||v==null?"vacío":FK[k].t=="date"?v.split("-").reverse().join("-"):k=="vmulta"?"$"+Number(v).toLocaleString("es-CL"):v;
+let tab="A",page=0,sel=new Set(),ed=null,errs={},excl=new Set();const SIZE=20;
+const opts=(a,v,first)=>`<option value="">${first}</option>`+a.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("");
+$("#fE").innerHTML=opts(EST,"","Estado");$("#fR").innerHTML=opts(Object.keys(CAUSAS),"","Responsabilidad");
+const EYE='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.500 7s9.300-4.300 10.500-7C21.300 9.300 17.500 5 12 5Zm0 11.500a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9Zm0-2.200a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600Z"/></svg>';
+const COLS=[["avance"],["resp"],["causa"],["com"],["facc","acc"],["multa","vmulta"],["ult"],["tel"],["nom"],["term"],["cat","ecat"]];
+const byId=id=>P.find(p=>p.id==id),S=()=>P.filter(p=>sel.has(p.id));
+const bulk=()=>!!ed&&sel.has(ed.id)&&sel.size>1;
+const PAIRS=[["resp","causa"],["cat","ecat"],["multa","vmulta"]];
+/* Campos que se copian a todos, con sus dependencias */
+function eff(){const m=new Set(ed.mark);PAIRS.forEach(([a,b])=>{if(m.has(a))m.add(b);else if(m.has(b)&&S().some(p=>p[a]!==ed.v[a]))m.add(a)});return m}
+const forced=k=>!ed.mark.has(k)&&eff().has(k);
+const changed=()=>F.map(f=>f.k).filter(k=>String(ed.v[k])!==String(byId(ed.id)[k]));
+function list(){const q=$("#q").value.trim().toLowerCase(),e=$("#fE").value,r=$("#fR").value;return P.filter(p=>(tab=="C")==(p.estado=="Cerrado")&&(!q||(p.sol+" "+p.cli).toLowerCase().includes(q))&&(!e||p.estado==e)&&(!r||p.resp==r))}
+function ctl(k){const f=FK[k],v=ed.v[k]??"",o=f.parent?(f.map[ed.v[f.parent]]||[]):f.o?.(),d=(f.parent&&!o.length)||(k=="vmulta"&&ed.v.multa!="Sí")?"disabled":"",at=`class="ctl" id="v_${k}" data-v="${k}" aria-label="${f.l}" ${errs[k]?`aria-invalid="true" aria-describedby="e_${k}"`:""} ${d}`;
+ return (f.t=="sel"?`<select ${at}>${opts(o,v,"Seleccione...")}</select>`:f.t=="area"?`<textarea ${at} rows="2" maxlength="${f.max}">${esc(v)}</textarea>`:`<input ${at} type="${f.t}" value="${esc(v)}" ${f.max?`maxlength="${f.max}"`:""}>`)
+ +(bulk()?`<label class="ap"><input type="checkbox" data-m="${k}"> Aplicar a los ${sel.size}</label>`:"")+(errs[k]?`<div class="err" id="e_${k}">${errs[k]}</div>`:"")}
+function view(p,k){const v=p[k];if(k=="com")return esc(v)||"<small>Sin comentario</small>";if(k=="acc")return`<small>${esc(v)||"Sin acción"}</small>`;if(k=="vmulta"||k=="ecat")return`<small>${esc(show(k,v))}</small>`;if(k=="tel")return esc(v)||"<small>Sin teléfono</small>";return v?esc(show(k,v)):"<small>Sin dato</small>"}
+function row(p){const closed=p.estado=="Cerrado",e=ed?.id==p.id;
+ return`<tr data-r="${p.id}" class="${sel.has(p.id)?"on":""} ${closed?"off":""} ${e?"ed":""}"><td class="eye"><button data-eye="${p.id}" title="Ver detalles" aria-label="Ver detalles de ${p.sol}">${EYE}</button></td><td class="pick"><label ${closed?'title="Los proyectos cerrados no se pueden editar"':""}><input type="checkbox" data-id="${p.id}" ${sel.has(p.id)?"checked":""} ${closed?"disabled":""} aria-label="Seleccionar ${p.sol}"></label></td><td class="sol">${p.sol}</td><td>${esc(p.cli)}</td><td><span class="tag ${TAG[p.estado]||""}">${p.estado}</span></td>${COLS.map(c=>`<td data-c="${c[0]}">${c.map(k=>e?ctl(k):view(p,k)).join("")}</td>`).join("")}</tr>`}
+function draw(){
+ const L=list(),pages=Math.max(1,Math.ceil(L.length/SIZE));page=Math.min(page,pages-1);const V=L.slice(page*SIZE,page*SIZE+SIZE),closed=tab=="C";
+ $("#ttl").textContent=closed?"Proyectos cerrados":"Proyectos activos";$("#tA").setAttribute("aria-pressed",!closed);$("#tC").setAttribute("aria-pressed",closed);
+ $("#tb").innerHTML=V.map(row).join("")||`<tr><td colspan="16" class="empty">Ningún proyecto coincide con los filtros.</td></tr>`;
+ const on=V.filter(p=>sel.has(p.id)).length,all=$("#all");all.disabled=closed||!V.length;all.checked=!!V.length&&on==V.length;all.indeterminate=on>0&&on<V.length;
+ const inL=L.filter(p=>sel.has(p.id)).length,b=$("#banner");b.hidden=!(all.checked&&L.length>V.length);
+ if(!b.hidden)b.innerHTML=inL==L.length?`Están seleccionados los ${L.length} proyectos que cumplen los filtros.`:`Seleccionaste los ${V.length} de esta página. <button class="link" id="allF">Seleccionar los ${L.length} que cumplen los filtros</button>`;
+ $("#info").textContent=L.length?`${page*SIZE+1} a ${page*SIZE+V.length} de ${pl(L.length,"proyecto","proyectos")}`:"0 proyectos";
+ $("#prev").disabled=page==0;$("#next").disabled=page>=pages-1;marks()}
+/* Actualiza marcas y barra sin redibujar la fila que se está escribiendo */
+function marks(){
+ const B=bulk(),m=B?eff():new Set();
+ document.querySelectorAll("[data-m]").forEach(i=>{const k=i.dataset.m;i.checked=m.has(k);i.disabled=forced(k);i.closest("label").classList.toggle("mk",m.has(k))});
+ const bar=$("#bar"),n=sel.size;bar.hidden=!n&&!ed;if(bar.hidden)return;let t,s,h;
+ if(B){t=`Editando ${n} proyectos a la vez`;s=m.size?"Se copiará a todos: "+F.filter(f=>m.has(f.k)).map(f=>f.l).join(", "):`Cambia una celda, o marca "Aplicar a los ${n}" para copiar su valor`;
+  h=`<button class="link" data-b="cancel">Cancelar</button><button class="btn" data-b="apply" ${m.size||changed().length?"":"disabled"}>${m.size||!changed().length?`Revisar y aplicar a ${n}`:"Guardar solo esta fila"}</button>`}
+ else if(ed){t=`Editando solo ${byId(ed.id).sol}`;s=n&&!sel.has(ed.id)?`${n==1?"El proyecto seleccionado no cambia":`Los ${n} seleccionados no cambian`}`:"Para cambiar varios a la vez, marca otras filas";h=`<button class="link" data-b="cancel">Cancelar</button><button class="btn" data-b="one">Guardar</button>`}
+ else{t=pl(n,"proyecto seleccionado","proyectos seleccionados");s=n>1?"Haz clic en una de las filas marcadas y edítala: el cambio se aplica a todas":"Marca al menos otra fila para editar varias a la vez";h=`<button class="link" data-b="none">Quitar selección</button>`}
+ $("#barT").innerHTML=`<b>${t}</b><small>${s}</small>`;const key=h;if(bar.dataset.h!==key){bar.dataset.h=key;$("#barB").innerHTML=h}}
+function start(id,k){const p=byId(id);ed={id,v:Object.fromEntries(F.map(f=>[f.k,p[f.k]])),mark:new Set(),un:new Set()};errs={};draw();const c=$("#v_"+(k||"avance"));(c&&!c.disabled?c:$("#v_avance"))?.focus()}
+function cancel(){ed=null;errs={};draw()}
+function commit(rows,msg){const old=rows.map(([p])=>({...p}));rows.forEach(([p,ks])=>{ks.forEach(k=>p[k]=ed.v[k]);p.estado="Borrador"});ed=null;errs={};draw();toast(msg,()=>{old.forEach(o=>Object.assign(byId(o.id),o));draw();toast("Se deshicieron los cambios.")})}
+function one(){const c=changed();if(!c.length)return cancel();const p=byId(ed.id);commit([[p,c]],`${p.sol} guardado como borrador.`)}
+/* Filas marcadas: solo lo aplicado. Fila editada: todo lo que cambió. */
+const keys=p=>(p.id==ed.id?F.map(f=>f.k):[...eff()]).filter(k=>String(p[k])!==String(ed.v[k]));
+const missing=p=>{const n={...p};keys(p).forEach(k=>n[k]=ed.v[k]);return F.filter(f=>!String(n[f.k]??"").trim()).map(f=>f.l)};
+function check(){errs={};eff().forEach(k=>{const f=FK[k],v=String(ed.v[k]??"").trim();if(f.parent&&ed.v[f.parent]&&!f.map[ed.v[f.parent]].length)return;if(k=="vmulta"){if(ed.v.multa=="Sí"&&!(Number(v)>0))errs[k]="Ingresa un valor mayor que 0.";return}if(!v)errs[k]=f.t=="sel"?"Elige una opción.":"Escribe un valor.";else if(k=="tel"&&!/^\d+$/.test(v))errs[k]="Usa solo números."});return!Object.keys(errs).length}
+function apply(){if(!eff().size)return one();if(!check()){const p=list().findIndex(p=>p.id==ed.id);if(p>=0)page=Math.floor(p/SIZE);draw();$("#tb [aria-invalid]")?.focus();return}draw();excl.clear();review();$("#panel").showModal();$("#pt").focus()}
+function review(){
+ const all=S(),ch=all.filter(p=>keys(p).length&&!excl.has(p.id)),same=all.filter(p=>!keys(p).length).length;
+ const back=ch.filter(p=>["Pendiente GIT","Cargado en GIT"].includes(p.estado)).length,dr=ch.filter(p=>p.estado=="Borrador").length,mi=ch.filter(p=>missing(p).length).length,tx=[...eff()].filter(k=>FK[k].txt),ov=ch.filter(p=>tx.some(k=>p[k]&&keys(p).includes(k))).length;
+ let n="";if(ov)n+=`<div class="note">Se reemplazará texto que ya ${ov==1?"tiene 1 proyecto":`tienen ${ov} proyectos`}.</div>`;
+ if(back)n+=`<div class="note">${pl(back,"proyecto está","proyectos están")} en Pendiente GIT o Cargado en GIT y ${back==1?"volverá":"volverán"} a Borrador.</div>`;
+ if(dr)n+=`<div class="note">${pl(dr,"proyecto ya tiene","proyectos ya tienen")} un borrador sin enviar. Solo se reemplazan los campos aplicados.</div>`;
+ if(mi)n+=`<div class="note">A ${pl(mi,"proyecto le","proyectos les")} faltan otros datos. Se guardan como borrador, pero no se podrán enviar a GIT hasta completarlos.</div>`;
+ if(same)n+=`<div class="note i">${pl(same,"proyecto ya tiene","proyectos ya tienen")} estos valores y no ${same==1?"cambiará":"cambiarán"}.</div>`;
+ $("#pw").innerHTML=`<div class="ph"><div><h2 id="pt" tabindex="-1">Revisar ${pl(ch.length,"cambio","cambios")}</h2><p>Se guardarán como borrador. Todavía no se envían a GIT.</p></div><button class="btn" data-a="close">Volver</button></div><div class="pb">${n}${ch.map(p=>{const m=missing(p);return`<div class="rev"><div><b>${p.sol}</b><small>${esc(p.cli)}</small><br><span class="tag ${TAG[p.estado]||""}">${p.estado}</span></div><div>${keys(p).map(k=>`<p class="ch"><i>${FK[k].l}:</i> <s>${esc(show(k,p[k]))}</s> → <strong>${esc(show(k,ed.v[k]))}</strong>${eff().has(k)?"":" <i>(solo esta fila)</i>"}</p>`).join("")}${m.length?`<div class="hint w">Falta: ${m.join(", ")}</div>`:""}</div><button class="link" data-x="${p.id}" aria-label="Quitar ${p.sol}">Quitar</button></div>`}).join("")||'<p class="empty">No quedan cambios por guardar.</p>'}</div><div class="pf"><span>${excl.size?pl(excl.size,"proyecto quitado","proyectos quitados")+' <button class="link" data-a="restore">Restaurar</button>':""}</span><button class="btn dark" data-a="save" ${ch.length?"":"disabled"}>Guardar ${pl(ch.length,"borrador","borradores")}</button></div>`}
+function details(id){const p=byId(id);$("#pw").innerHTML=`<div class="ph"><div><h2 id="pt" tabindex="-1">${p.sol}</h2><p>${esc(p.cli)}</p></div><button class="btn" data-a="close">Cerrar</button></div><div class="pb"><div class="note i">Aquí va el panel de detalles que Nexo ya tiene. No cambia.</div>${F.map(f=>`<div class="f"><b>${f.l}</b><span>${esc(show(f.k,p[f.k]))}</span></div>`).join("")}</div>`;$("#panel").showModal();$("#pt").focus()}
+/* Un solo manejador para clics, igual que hoy: clic en la fila edita, clic fuera guarda */
+document.addEventListener("click",e=>{const t=e.target;if(t.closest("dialog,.toast,#bar,.pick"))return;
+ const eye=t.closest("[data-eye]");if(eye)return details(+eye.dataset.eye);
+ const r=t.closest("tr[data-r]"),id=r&&+r.dataset.r;if(ed&&id==ed.id)return;
+ if(ed){if(bulk()){if(t.closest(".filters,.foot,.banner,.tabs"))return;if(eff().size)return apply();if(changed().length)one();else if(!r)return cancel()}else one()}
+ if(r){if(byId(id).estado=="Cerrado")details(id);else start(id,t.closest("td")?.dataset.c)}},true);
+document.addEventListener("keydown",e=>{if(!ed||$("#panel").open)return;if(e.key=="Escape")cancel();if(e.key=="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();bulk()?apply():one()}});
+$("#bar").onclick=e=>{const b=e.target.dataset.b;if(b=="cancel")cancel();if(b=="one")one();if(b=="apply")apply();if(b=="none"){sel.clear();draw()}};
+$("#tb").addEventListener("input",e=>{const k=e.target.dataset.v;if(!k||!ed)return;ed.v[k]=e.target.value;delete errs[k];
+ if(String(ed.v[k])===String(byId(ed.id)[k]))ed.mark.delete(k);else if(!ed.un.has(k))ed.mark.add(k);
+ const c=F.find(f=>f.parent==k);if(c&&!(c.map[ed.v[k]]||[]).includes(ed.v[c.k]))ed.v[c.k]="";
+ if(k=="multa")ed.v.vmulta=ed.v.multa=="No"?"0":byId(ed.id).multa=="Sí"?byId(ed.id).vmulta:"";
+ if(c||k=="multa"){draw();$("#v_"+k).focus()}else marks()});
+$("#tb").addEventListener("change",e=>{const id=+e.target.dataset.id,k=e.target.dataset.m;
+ if(id){if(e.target.checked){if(ed&&!sel.size&&id!=ed.id){sel.add(ed.id);changed().forEach(c=>ed.mark.add(c))}sel.add(id)}else sel.delete(id);draw();$(`#tb input[data-id="${id}"]`)?.focus()}
+ if(k){if(e.target.checked){ed.mark.add(k);ed.un.delete(k)}else{ed.mark.delete(k);ed.un.add(k)}marks()}});
+$("#all").onchange=e=>{list().slice(page*SIZE,page*SIZE+SIZE).forEach(p=>e.target.checked?sel.add(p.id):sel.delete(p.id));draw()};
+$("#banner").onclick=e=>{if(e.target.id=="allF"){list().forEach(p=>sel.add(p.id));draw()}};
+["q","fE","fR"].forEach(i=>$("#"+i).addEventListener("input",()=>{page=0;draw()}));
+$("#clr").onclick=()=>{["q","fE","fR"].forEach(i=>$("#"+i).value="");page=0;draw()};
+$("#tA").onclick=()=>{tab="A";page=0;draw()};$("#tC").onclick=()=>{tab="C";page=0;draw()};
+$("#prev").onclick=()=>{page--;draw()};$("#next").onclick=()=>{page++;draw()};
+$("#send").onclick=()=>{if(!ed)toast(`Hay ${pl(P.filter(p=>p.estado=="Borrador").length,"borrador","borradores")}. En esta maqueta no se envía nada a GIT.`)};
+$("#panel").addEventListener("click",e=>{const a=e.target.dataset.a,x=e.target.dataset.x;
+ if(e.target.id=="panel"||a=="close")return $("#panel").close();
+ if(x){const t=$(".pb").scrollTop;excl.add(+x);review();$(".pb").scrollTop=t;$("#pt").focus({preventScroll:true})}
+ if(a=="restore"){excl.clear();review();$("#pt").focus()}
+ if(a=="save"){const rows=S().filter(p=>keys(p).length&&!excl.has(p.id)).map(p=>[p,keys(p)]);sel.clear();$("#panel").close();commit(rows,`${pl(rows.length,"proyecto guardado","proyectos guardados")} como borrador.`)}});
+let tm;function toast(m,undo){clearTimeout(tm);$("#live").innerHTML=`<div class="toast"><span>${m}</span>${undo?'<button class="link" id="undo">Deshacer</button>':""}<button class="link" id="tx">Cerrar</button></div>`;if(undo)$("#undo").onclick=undo;$("#tx").onclick=()=>{$("#live").innerHTML=""};tm=setTimeout(()=>$("#live").innerHTML="",undo?15000:6000)}
+draw();
+</script>
+</body>
+</html>
