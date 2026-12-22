@@ -122,4 +122,4 @@ r('if(!ids.includes(id)){clearF();render()}','if(!ids.includes(+id)){if(!list().
 r('Object.assign(p,o,{estado:"Borrador"}));','Object.assign(p,o,{estado:"Borrador"}));if(gniv.length&&rows.length==1)abreP(rows[0][0]);')
 open("chk.js","w").write(data+s)
 css=base+rules(pr,rx)+"\n"+rules(sb,rx)+"\n"+gp+"\n"+ic+open("mode.css",encoding="utf-8").read()
-open("../maqueta-edicion-multiple.html","w",encoding="utf-8").write('<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NEXO (maqueta) | Centro de edición de proyectos GIT</title>\n<style>'+css+'</style></head><body>\n'+body+'\n<script>'+data+s+'</script></body></html>\n')
+open("../maqueta-edicion-multiple.html","w",encoding="utf-8").write('<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>NEXO (maqueta) | Centro de edición de proyectos GIT</title>\n<style>'+css+'</style></head><body>\n'+body+'\n<script>'+data+s+'</script></body></html>\n')

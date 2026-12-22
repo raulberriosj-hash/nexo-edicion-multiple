@@ -4,7 +4,8 @@ Maqueta navegable de la edición de varios proyectos a la vez en el "Centro de e
 
 ## Cómo verla
 
-Descarga `maqueta-edicion-multiple.html` y ábrela con doble clic. Es un solo archivo y no necesita internet.
+- **En línea:** https://raulberriosj-hash.github.io/nexo-edicion-multiple/
+- **Sin internet:** descarga `maqueta-edicion-multiple.html` y ábrela con doble clic. Es un solo archivo.
 
 ## Archivos
 
@@ -13,6 +14,7 @@ Descarga `maqueta-edicion-multiple.html` y ábrela con doble clic. Es un solo ar
 | `maqueta-edicion-multiple.html` | Versión actual |
 | `maqueta-edicion-multiple-v1-aprobada.html` | Versión que aprobó jefatura, antes de los nuevos filtros. No se modifica |
 | `maqueta-edicion-masiva.html` | Primera idea. La versión actual toma de aquí sus datos ficticios |
+| `index.html` | Abre la versión actual desde el enlace web |
 | `fuentes/` | Archivos con los que se genera la versión actual |
 
 ## Qué incluye la versión actual
